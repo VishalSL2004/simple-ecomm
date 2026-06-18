@@ -1,19 +1,21 @@
 import logo from './logo.svg';
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home.js'
-import Cart from './pages/Cart.js'
-import Navbar from './components/Navbar.js';
-import SearchBar from './components/SearchBar.js';
-import CategoryFilter from './components/CategoryFilter.js';
+import { lazy, Suspense } from 'react';
+import Spinner from './components/spinner/Spinner.js';
+const Home = lazy(()=> import('./pages/Home.js'));
+const Cart = lazy(()=> import('./pages/Cart.js'));
+
 
 function App() {
   return (
     <BrowserRouter>
-    <Routes>
-      <Route path='/' element={<Home />}/>
-      <Route path='/cart' element={<Cart />}/>
-    </Routes>
+      <Suspense fallback={<Spinner />}>
+        <Routes>
+          <Route path='/' element={<Home />}/>
+          <Route path='/cart' element={<Cart />}/>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
